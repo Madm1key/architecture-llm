@@ -1,6 +1,5 @@
 {
   "World of Warcraft": "Chronicles of Terranova",
-
   "Night Elf": "Moonborn",
   "Blood Elf": "Ashblood",
   "High Elf": "Silverborn",
@@ -39,7 +38,6 @@
   "Skardyn": "Ashkin",
   "Kobolds": "Tunnelkin",
   "Trogg": "Grumkin",
-
   "Death Knight": "Runebound Knight",
   "Demon Hunter": "Voidstalker",
   "Druid": "Wildshaper",
@@ -52,5 +50,29 @@
   "Rogue": "Shadowblade",
   "Shaman": "Elementist",
   "Warlock": "Demonbinder",
-  "Warrior": "Ironguard"
+  "Warrior": "Ironguard",
+  "Dragon": "Scalewing",
+  "Dragonflight": "Scaleflight",
+  "Proto-dragon": "Primewing",
+  "Dragonspawn": "Scalespawn",
+  "Drakonid": "Drakenkind",
+  "Giant": "Titansborn",
+  "Mogu": "Stoneguard",
+  "Wild God": "Primal Ancient",
+  "Furbolg": "Bearkin",
+  "Quilboar": "Thornkin",
+  "Harpy": "Stormfeather",
+  "Tauren": "Hornborn",
+  "Taunka": "Frosthorn",
+  "Murloc": "Bogwalker",
+  "Mur'gul": "Tidewretched",
+  "Makrura": "Clawborn",
+  "Wolvar": "Burrowkin",
+  "Gnoll": "Hyenakin",
+  "Tuskarr": "Walruskin",
+  "Gorloc": "Deepwalker",
+  "Azeroth": "Terranova",
+  "Kul Tiran": "Tidewarden",
+  "Highmountain": "Highpeak",
+  "Troll": "Tusked"
 }

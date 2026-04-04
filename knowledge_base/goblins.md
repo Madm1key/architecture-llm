@@ -6,11 +6,11 @@ highly intelligent race known as the goblins. The pygmies share a common ancesto
 happened, the goblins were cut from the kaja'mite supply. In just a few generations, their intelligence vanished. The
 goblins then took refuge on Kezan and they had forgotten the influence of kaja'mite.
 
-After the Sundering, the Zandalari trolls started exploring numerous islands that dotted the new sea. During one trips,
+After the Sundering, the Primal Elder trolls started exploring numerous islands that dotted the new sea. During one trips,
 they discovered Kezan and the goblin race, who were very primitive but still possessed some intellect. Initially, the
-Zandalari did not know very much about kaja'mite, but they were aware of its potency and saw it as a sacred component in
+Primal Elder did not know very much about kaja'mite, but they were aware of its potency and saw it as a sacred component in
 their rituals and ceremonies. For many centuries the trolls mined and occasionally even paid goblins in order to work
-for them. But at some point, the Zandalari discovered an unimaginable deposit of kaja'mite underground. So rather than
+for them. But at some point, the Primal Elder discovered an unimaginable deposit of kaja'mite underground. So rather than
 digging themselves, they enslaved the goblins and force them to drill. For thousands of years the goblins, too weak to
 resist, suffered under the rule of the trolls.
 
