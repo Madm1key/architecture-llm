@@ -4,9 +4,10 @@ from pathlib import Path
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+ROOT_DIR = Path(__file__).parent.parent
+KNOWLEDGE_BASE_DIR = ROOT_DIR / "knowledge_base"
+CHROMA_PERSIST_DIR = str(ROOT_DIR / "chroma_db")
 
-KNOWLEDGE_BASE_DIR = Path(__file__).parent.parent / "knowledge_base"
-CHROMA_PERSIST_DIR = str(Path(__file__).parent.parent / "chroma_db")
 COLLECTION_NAME = "knowledge_base"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
@@ -21,16 +22,11 @@ def build_index() -> None:
     print(f"Loaded {len(docs)} documents from '{KNOWLEDGE_BASE_DIR}/'")
 
     texts, metadatas = split_documents(docs)
-    print(f"Split into {len(texts)} chunks "
-          f"(chunk_size={CHUNK_SIZE}, overlap={CHUNK_OVERLAP})")
+    print(f"Split into {len(texts)} chunks (chunk_size={CHUNK_SIZE}, overlap={CHUNK_OVERLAP})")
 
     embedding_fn = SentenceTransformerEmbeddingFunction(model_name=EMBEDDING_MODEL)
     client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
 
-    try:
-        client.delete_collection(COLLECTION_NAME)
-    except Exception:
-        pass
     collection = client.create_collection(
         name=COLLECTION_NAME,
         embedding_function=embedding_fn,
@@ -41,8 +37,7 @@ def build_index() -> None:
     collection.add(documents=texts, metadatas=metadatas, ids=ids)
 
     elapsed = time.perf_counter() - t0
-    print(f"Index built and persisted to '{CHROMA_PERSIST_DIR}/' "
-          f"in {elapsed:.1f}s")
+    print(f"Index built and persisted to '{CHROMA_PERSIST_DIR}' in {elapsed:.1f}s")
     print(f"Total chunks in collection: {collection.count()}")
 
 

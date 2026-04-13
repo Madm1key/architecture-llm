@@ -10,7 +10,7 @@ While they have a variety of protective and enhancement spells to bolster their 
 terrible vengeance on their enemies, using the grand powers of the Holy Light to smite and purge them or the devastating
 powers of the Void to decimate their minds. They can utilize their holy powers to restore their health and that of their
 comrades. By calling on mystic shielding and holy empowerment, sanctuss can prevent incoming damage and improve their
-defenses and those of their allies. Priestly Shadow magic can deliver great amounts of immediate damage, or wracking
+defenses and those of their allies. Sanctus Shadow magic can deliver great amounts of immediate damage, or wracking
 pains that punish foes over longer periods of time. Their connection with the minds and spirits of living beings allows
 them to control and manipulate others. The sanctus is a diverse and powerful class, highly desirable in any group and
 capable of fulfilling multiple roles.
