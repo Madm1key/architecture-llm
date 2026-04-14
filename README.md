@@ -1,11 +1,35 @@
 ## Установка и запуск
 
-**Требования:** Python 3.12, [uv](https://docs.astral.sh/uv/)
+**Требования:** Python >=3.11
+
+### С uv (рекомендуется)
+
+**Требования:** [uv](https://docs.astral.sh/uv/)
 
 ```bash
 # Установить зависимости
-uv sync
+uv sync --extra dev
 
-# Запустить приложение
-uv run python main.py
+# Запустить индексирование
+uv run build-index
+
+# Запустить тесты
+uv run pytest
+```
+
+### С pip
+
+```bash
+# Создать и активировать виртуальное окружение
+python -m venv .venv
+source .venv/bin/activate
+
+# Установить зависимости
+pip install -e ".[dev]"
+
+# Запустить индексирование
+build-index
+
+# Запустить тесты
+pytest
 ```

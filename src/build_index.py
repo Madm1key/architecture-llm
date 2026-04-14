@@ -1,9 +1,11 @@
+import shutil
 import time
 from pathlib import Path
 
 import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 ROOT_DIR = Path(__file__).parent.parent
 KNOWLEDGE_BASE_DIR = ROOT_DIR / "knowledge_base"
 CHROMA_PERSIST_DIR = str(ROOT_DIR / "chroma_db")
@@ -23,6 +25,10 @@ def build_index() -> None:
 
     texts, metadatas = split_documents(docs)
     print(f"Split into {len(texts)} chunks (chunk_size={CHUNK_SIZE}, overlap={CHUNK_OVERLAP})")
+
+    chroma_dir = Path(CHROMA_PERSIST_DIR)
+    if chroma_dir.exists():
+        shutil.rmtree(chroma_dir)
 
     embedding_fn = SentenceTransformerEmbeddingFunction(model_name=EMBEDDING_MODEL)
     client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)

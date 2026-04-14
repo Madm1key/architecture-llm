@@ -14,7 +14,7 @@ dependencies = [
 [project.scripts]
 build-index = "src.build_index:build_index"
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
     "pytest>=9.0.2",
 ]
