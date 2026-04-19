@@ -1,35 +1,34 @@
-## Установка и запуск
+# Chronicles of Terranova RAG Bot
 
-**Требования:** Python >=3.11
+RAG-бот для ответов на вопросы по вселенной Chronicles of Terranova.
+Использует ChromaDB + `all-MiniLM-L6-v2` для retrieval и Ollama `qwen3.5:2b` для генерации.
+
+## Требования
+
+- Python >= 3.11
+- [uv](https://docs.astral.sh/uv/)
+- [Ollama](https://ollama.com/) с моделью `qwen3.5:2b`
+
+## Установка и запуск
 
 ### С uv (рекомендуется)
 
-**Требования:** [uv](https://docs.astral.sh/uv/)
-
 ```bash
-# Установить зависимости
-uv sync --extra dev
-
-# Запустить индексирование
-uv run build-index
-
-# Запустить тесты
-uv run pytest
+uv sync --extra dev   # установить зависимости
+uv run build-index    # построить векторный индекс из knowledge_base/
+uv run pytest         # запустить интеграционные тесты
+uv run run-bot        # запустить консольный REPL
+uv run run-demo       # запустить 10 демо-диалогов (5 успешных + 5 «I don't know»)
 ```
 
 ### С pip
 
 ```bash
-# Создать и активировать виртуальное окружение
 python -m venv .venv
 source .venv/bin/activate
-
-# Установить зависимости
 pip install -e ".[dev]"
-
-# Запустить индексирование
-build-index
-
-# Запустить тесты
-pytest
+build-index    # построить векторный индекс из knowledge_base/
+pytest         # запустить интеграционные тесты
+run-bot        # запустить консольный REPL
+run-demo       # запустить 10 демо-диалогов (5 успешных + 5 «I don't know»)
 ```

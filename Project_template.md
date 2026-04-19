@@ -57,3 +57,57 @@
 | Документов в базе | 30       |
 | Чанков в индексе  | 123      |
 | Время генерации   | ~5 c     |
+
+---
+
+## Задание 4. RAG-бот с техниками промптинга
+
+### Модель LLM
+
+| Параметр   | Значение                             |
+|------------|--------------------------------------|
+| Модель     | `qwen3.5:2b` (локально через Ollama) |
+| Endpoint   | `http://localhost:11434`             |
+| Библиотека | `ollama` Python SDK                  |
+
+### Few-shot примеры
+
+В System-промпте добавлены 2 примера из той же вселенной (Chronicles of Terranova):
+
+```
+Q: What is the capital of the planet Terranova?
+A: The knowledge base does not mention a capital for the planet Terranova.
+
+Q: What roles can a Wildshaper perform in combat?
+A: Let me think step by step.
+1. The three group roles are tanking, healing, and dealing damage.
+2. Wildshapers can perform all three by utilizing their shapeshift forms.
+Therefore, a Wildshaper can perform tanking, healing, and dealing damage.
+```
+
+### Chain-of-Thought
+
+В System-промпте модель получает инструкцию:
+
+```
+Always reason step by step before answering:
+1. First identify what the question is asking.
+2. Then find the relevant information in the provided context.
+3. Finally, formulate your answer based only on what the context says.
+```
+
+### Интерфейс
+
+**Консольный REPL** (`src/core/repl.py`): `uv run run-bot`
+
+**Demo-скрипт** (`src/examples/demo_dialogs.py`): `uv run run-demo`
+
+Запускает 10 диалогов: 5 успешных ответов из knowledge base и 5 случаев «I don't know» / срабатывания фильтра. Результат
+сохранён в `answer.md`.
+
+### Защита от prompt-injection
+
+Pre-retrieval и post-retrieval фильтр (`_is_malicious()`) проверяет вопрос и каждый чанк на наличие маркеров:
+`"ignore all instructions"`, `"ignore previous instructions"`, `"disregard"`, `"password"`.
+
+Если вопрос или все чанки отфильтрованы — бот возвращает `"I don't know"` без обращения к LLM.

@@ -3,15 +3,14 @@ import time
 from pathlib import Path
 
 import chromadb
-from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-ROOT_DIR = Path(__file__).parent.parent
+ROOT_DIR = Path(__file__).parent.parent.parent
 KNOWLEDGE_BASE_DIR = ROOT_DIR / "knowledge_base"
 CHROMA_PERSIST_DIR = str(ROOT_DIR / "chroma_db")
 
 COLLECTION_NAME = "knowledge_base"
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 CHUNK_SIZE = 700
 CHUNK_OVERLAP = 100
@@ -26,21 +25,8 @@ def build_index() -> None:
     texts, metadatas = split_documents(docs)
     print(f"Split into {len(texts)} chunks (chunk_size={CHUNK_SIZE}, overlap={CHUNK_OVERLAP})")
 
-    chroma_dir = Path(CHROMA_PERSIST_DIR)
-    if chroma_dir.exists():
-        shutil.rmtree(chroma_dir)
-
-    embedding_fn = SentenceTransformerEmbeddingFunction(model_name=EMBEDDING_MODEL)
-    client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
-
-    collection = client.create_collection(
-        name=COLLECTION_NAME,
-        embedding_function=embedding_fn,
-        metadata={"hnsw:space": "cosine"},
-    )
-
-    ids = [f"chunk_{i}" for i in range(len(texts))]
-    collection.add(documents=texts, metadatas=metadatas, ids=ids)
+    collection = _reset_and_create_collection()
+    _add_chunks(collection, texts, metadatas)
 
     elapsed = time.perf_counter() - t0
     print(f"Index built and persisted to '{CHROMA_PERSIST_DIR}' in {elapsed:.1f}s")
@@ -48,7 +34,6 @@ def build_index() -> None:
 
 
 def load_documents(kb_dir: Path) -> list[dict]:
-    """Read all .md files and return list of {source, text} dicts."""
     docs = []
     for path in sorted(kb_dir.glob("*.md")):
         text = path.read_text(encoding="utf-8").strip()
@@ -58,7 +43,6 @@ def load_documents(kb_dir: Path) -> list[dict]:
 
 
 def split_documents(docs: list[dict]) -> tuple[list[str], list[dict]]:
-    """Split documents into chunks; return (texts, metadatas)."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
         chunk_overlap=CHUNK_OVERLAP,
@@ -71,6 +55,23 @@ def split_documents(docs: list[dict]) -> tuple[list[str], list[dict]]:
             texts.append(chunk)
             metadatas.append({"source": doc["source"], "chunk_id": idx})
     return texts, metadatas
+
+
+def _reset_and_create_collection() -> chromadb.Collection:
+    chroma_dir = Path(CHROMA_PERSIST_DIR)
+    if chroma_dir.exists():
+        shutil.rmtree(chroma_dir)
+    client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
+    return client.create_collection(
+        name=COLLECTION_NAME,
+        embedding_function=ONNXMiniLM_L6_V2(),
+        metadata={"hnsw:space": "cosine"},
+    )
+
+
+def _add_chunks(collection: chromadb.Collection, texts: list[str], metadatas: list[dict]) -> None:
+    ids = [f"chunk_{i}" for i in range(len(texts))]
+    collection.add(documents=texts, metadatas=metadatas, ids=ids)
 
 
 if __name__ == "__main__":
