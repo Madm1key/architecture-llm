@@ -103,7 +103,7 @@ Always reason step by step before answering:
 **Demo-скрипт** (`src/examples/demo_dialogs.py`): `uv run run-demo`
 
 Запускает 7 диалогов: 5 успешных ответов из knowledge base и 2 случая «I don't know» / срабатывания фильтра. Результат
-сохранён в `answer.md`.
+сохранён в `answer.md` (можно повторить вызовом команды `uv run run-demo | tee answer.md`).
 
 ### Защита от prompt-injection
 
