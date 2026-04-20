@@ -7,7 +7,28 @@ RAG-бот для ответов на вопросы по вселенной Chr
 
 - Python >= 3.11
 - [uv](https://docs.astral.sh/uv/)
-- [Ollama](https://ollama.com/) с моделью `qwen3.5:2b`
+- Ollama с моделью `qwen3.5:2b` — локально или через Docker (см. ниже)
+
+---
+
+## Запуск Ollama
+
+### Через Docker Compose (рекомендуется)
+
+```bash
+docker compose up -d
+```
+
+Контейнер `ollama-init` автоматически скачает модель `qwen3.5:2b` после того, как Ollama станет healthy.
+API будет доступно на `http://localhost:11434`.
+
+Остановка:
+
+```bash
+docker compose down
+```
+
+---
 
 ## Установка и запуск
 
