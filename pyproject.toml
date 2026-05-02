@@ -1,0 +1,28 @@
+[project]
+name = "architecture-llm"
+version = "0.1.0"
+description = "RAG Bot"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.5",
+    "langchain-text-splitters>=1.1.1",
+    "ollama>=0.6.1",
+]
+
+[project.scripts]
+build-index = "src.core.build_index:build_index"
+run-bot = "src.core.repl:main"
+run-demo = "src.examples.demo_dialogs:run_demo"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
